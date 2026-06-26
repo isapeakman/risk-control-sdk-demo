@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: risk-control-sdk-demo
+
+as400:
+  risk:
+    base-url: http://localhost:7890
+    connect-timeout: 5000
+    read-timeout: 10000
+    pool-size: 10
+    enabled: true
+
+feign:
+  httpclient:
+    enabled: true
+    max-connections: ${as400.risk.pool-size}
+    max-connections-per-route: ${as400.risk.pool-size}
+  client:
+    config:
+      as400-risk-service:
+        connectTimeout: ${as400.risk.connect-timeout}
+        readTimeout: ${as400.risk.read-timeout}
+        loggerLevel: FULL
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      as400RiskService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 10000
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+
+logging:
+  level:
+    com.bank.risk: DEBUG
+    com.bank.risk.as400: INFO
+    com.bank.risk.adapter: DEBUG
