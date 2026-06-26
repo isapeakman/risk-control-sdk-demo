@@ -26,7 +26,7 @@ public class RiskControlSdkDemoApplication {
                     .accountNo("1234567890")
                     .amount(new BigDecimal("1000.00"))
                     .transType(TransType.TRANSFER)
-                    .channel(TransChannel.WEB)
+                    .channel(TransChannel.ONLINE_BANK)
                     .counterPartyAccountNo("0987654321")
                     .customerName("张三")
                     .build();
